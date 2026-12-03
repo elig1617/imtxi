@@ -3,3 +3,4 @@ node_modules
 data/*.json
 !.gitkeep
 .DS_Store
+.netlify

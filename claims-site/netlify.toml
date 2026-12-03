@@ -1,0 +1,8 @@
+[build]
+  publish = "."
+
+# Concept draft: keep it out of search engines until the firm is licensed.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
