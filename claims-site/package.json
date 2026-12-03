@@ -1,0 +1,23 @@
+{
+  "name": "claimowed-concept",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/portal.js --bundle --format=esm --minify --target=es2022 --outfile=public/portal/portal.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/database": "^2.0.4",
+    "@netlify/functions": "^6.1.2",
+    "@netlify/identity": "^2.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@netlify/database-dev": "^1.0.2",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

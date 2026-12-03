@@ -1,8 +1,17 @@
 [build]
-  publish = "."
+  command = "npm run build"
+  publish = "public"
 
 # Concept draft: keep it out of search engines until the firm is licensed.
 [[headers]]
   for = "/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/portal/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Frame-Options = "DENY"
