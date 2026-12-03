@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimOwed Concept Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>:root{--sky:light-dark(#d6cfc5,#2b2723);--ground:light-dark(#bdb4a7,#1f1c19);--wall:light-dark(#fbfaf8,#3b3631)}</style>
+</head>
+<body>
+
+<div class="draft"><span><b>Concept draft for industry feedback.</b> <span class="brand">ClaimOwed</span> is a placeholder name. Not a licensed firm yet. All figures marked "sample" are illustrative.</span><a href="#money">Questions for reviewers</a></div>
+
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#home" aria-label="Home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 19 20 6l16 13" fill="none" stroke="var(--brick)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 18v16h22V18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="m15 26 4 4 7-8" fill="none" stroke="var(--brick)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand">ClaimOwed</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#home">How it works</a>
+      <a href="#check">Free claim check</a>
+      <a href="#calculator">What you keep</a>
+      <a href="#decoder">Denial decoder</a>
+      <a href="#inventory">Contents list</a>
+      <a href="#portal">Client portal</a>
+      <a href="#money">How we get paid</a>
+      <a href="#partners">Partners</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn brick sm" href="#check">Check my claim</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="view" data-view="home">
+  <div class="band">
+    <div class="wrap hero">
+      <div>
+        <h1>Insurance claim denied or lowballed?</h1>
+        <p class="lead">Licensed public adjusters review your claim for free within 48 hours. If you're owed more, we deal with the insurance company for you. You pay nothing up front, and our fee comes only from the extra money we recover.</p>
+        <div class="row">
+          <a class="btn brick" href="#check">Check my claim for free</a>
+          <a class="btn ghost" href="#calculator">See what you'd keep</a>
+        </div>
+        <p class="phone">Rather talk to a person? <b class="nowrap">(555) 010-2400</b> <span class="muted">· sample number · 7 days a week · English y Español</span></p>
+      </div>
+      <div class="scene">
+        <svg viewBox="0 0 600 430" role="img" aria-label="A house with a storm-damaged roof">
+          <rect width="600" height="430" fill="var(--sky)"/>
+          <g fill="var(--bg)" opacity=".75"><ellipse cx="110" cy="70" rx="70" ry="20"/><ellipse cx="160" cy="58" rx="46" ry="22"/><ellipse cx="470" cy="92" rx="80" ry="18"/><ellipse cx="520" cy="80" rx="44" ry="20"/></g>
+          <rect y="352" width="600" height="78" fill="var(--ground)"/>
+          <ellipse cx="300" cy="372" rx="210" ry="10" fill="#000" opacity=".12"/>
+          <rect x="378" y="96" width="34" height="70" fill="var(--wall)" stroke="var(--ink)" stroke-width="3"/>
+          <rect x="150" y="205" width="300" height="160" fill="var(--wall)" stroke="var(--ink)" stroke-width="3"/>
+          <rect x="300" y="205" width="150" height="160" fill="#000" opacity=".06"/>
+          <polygon points="118,214 300,92 482,214" fill="var(--brick)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="300,92 482,214 300,214" fill="#000" opacity=".14"/>
+          <g stroke="var(--ink)" stroke-width="1.5" opacity=".35"><line x1="230" y1="139" x2="370" y2="139"/><line x1="192" y1="164" x2="408" y2="164"/><line x1="155" y1="189" x2="445" y2="189"/></g>
+          <polygon points="318,128 362,140 380,176 338,186 316,160" fill="var(--ink)" opacity=".85"/>
+          <g stroke="var(--wall)" stroke-width="2" opacity=".7"><line x1="330" y1="146" x2="352" y2="152"/><line x1="326" y1="164" x2="364" y2="170"/></g>
+          <g fill="var(--wall)" opacity=".75"><circle cx="220" cy="180" r="3"/><circle cx="252" cy="152" r="3"/><circle cx="270" cy="190" r="3"/><circle cx="210" cy="198" r="2.5"/><circle cx="290" cy="132" r="2.5"/><circle cx="410" cy="196" r="3"/><circle cx="430" cy="184" r="2.5"/></g>
+          <rect x="270" y="280" width="60" height="85" fill="var(--ink)" opacity=".85"/>
+          <circle cx="318" cy="324" r="3.5" fill="var(--wall)"/>
+          <rect x="182" y="238" width="62" height="54" fill="var(--sky)" stroke="var(--ink)" stroke-width="3"/>
+          <path d="M213 238v54M182 265h62" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="356" y="238" width="62" height="54" fill="var(--sky)" stroke="var(--ink)" stroke-width="3"/>
+          <g stroke="var(--ink)" stroke-width="7" opacity=".8"><line x1="352" y1="246" x2="422" y2="282"/><line x1="352" y1="284" x2="422" y2="248"/></g>
+          <g fill="var(--wall)" opacity=".8"><circle cx="90" cy="372" r="3"/><circle cx="120" cy="388" r="2.5"/><circle cx="520" cy="380" r="3"/><circle cx="548" cy="398" r="2.5"/><circle cx="470" cy="402" r="2"/></g>
+        </svg>
+        <div class="slip" aria-label="Sample claim gap">
+          <h4>Sample claim check · hail damage</h4>
+          <div class="meter"><div class="lab"><span>Insurer's offer</span><b class="num">$6,800</b></div><div class="track"><div class="fill" style="width:35%"></div></div></div>
+          <div class="meter"><div class="lab"><span>Documented damage</span><b class="num">$19,400</b></div><div class="track"><div class="fill b" style="width:100%"></div></div></div>
+          <div class="gap"><span>Left on the table</span><span class="num">$12,600</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band trust">
+    <ul class="wrap">
+      <li><span class="tick"></span><span><b>Licensed public adjusters</b>License number shown for every state we work in</span></li>
+      <li><span class="tick"></span><span><b>No upfront fees, ever</b>We're paid from the settlement, only if you are</span></li>
+      <li><span class="tick"></span><span><b>Free review in 48 hours</b>An honest answer, even if it's "your insurer got it right"</span></li>
+      <li><span class="tick"></span><span><b>We work only for you</b>Never for insurers, never paid by contractors</span></li>
+    </ul>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>Getting a fair claim is getting harder</h2>
+      <div class="g3">
+        <div class="panel stat"><b>44%+</b><p>of 2025 home claims at the five largest insurers closed with <b>no payment</b>, up from 36% a decade earlier.</p><div class="src">WSJ analysis of NAIC data</div></div>
+        <div class="panel stat"><b>+12.4%</b><p>more homeowner complaints to state regulators in 2025: 18,282 in one year.</p><div class="src">NAIC data via Insurify</div></div>
+        <div class="panel stat"><b>65%</b><p>of insurance complaints are about how claims are handled: delays, low offers and denials.</p><div class="src">NAIC 2024 data via ValuePenguin</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" style="background:var(--panel)">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="g3">
+        <div class="step">
+          <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="70" y="8" width="60" height="104" rx="9" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><rect x="80" y="24" width="40" height="50" fill="var(--wall)" stroke="var(--ink)" stroke-width="2"/><path d="M86 34h28M86 44h28M86 54h18" stroke="var(--muted)" stroke-width="2"/><path d="M100 98V82m-8 7 8-8 8 8" fill="none" stroke="var(--brick)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="n">1</span><h3>Send us what you have</h3><p>Photos, your policy and the insurer's letter. From your phone, about 2 minutes. Missing something? We help you get it.</p>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="40" y="10" width="80" height="100" rx="4" fill="var(--wall)" stroke="var(--ink)" stroke-width="3"/><path d="M52 30h56M52 42h56M52 54h40M52 66h56M52 78h30" stroke="var(--muted)" stroke-width="2.5"/><circle cx="128" cy="66" r="26" fill="var(--brick-soft)" stroke="var(--brick)" stroke-width="5" opacity=".95"/><path d="m147 85 22 22" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/></svg>
+          <span class="n">2</span><h3>A licensed adjuster reviews it free</h3><p>We read every page of your policy, rebuild the estimate line by line and show you exactly what's missing, within 48 hours.</p>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 200 120" aria-hidden="true"><rect x="22" y="30" width="156" height="68" rx="6" fill="var(--wall)" stroke="var(--ink)" stroke-width="3"/><rect x="22" y="30" width="156" height="14" fill="var(--brick)"/><path d="M38 62h60M38 76h40" stroke="var(--muted)" stroke-width="2.5"/><path d="M110 80c8-14 14-14 18-2s10 10 16-4 10-6 14 2" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>
+          <span class="n">3</span><h3>We negotiate. You get paid.</h3><p>We handle the insurer, the inspections and the paperwork. When the check comes, you get your money and we take our agreed fee from the increase.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>The insurance company has an adjuster. Now you have one too.</h2>
+      <div class="scroll panel" style="padding:0">
+        <table class="stack">
+          <thead><tr><th></th><th>Insurance company's adjuster</th><th>Handling it alone</th><th><span class="brand">ClaimOwed</span></th></tr></thead>
+          <tbody>
+            <tr><td data-l=""><b>Works for</b></td><td data-l="Insurer's adjuster">The insurance company</td><td data-l="Alone">You, with no training</td><td data-l="ClaimOwed"><b>You, and only you</b></td></tr>
+            <tr><td><b>Who writes the estimate</b></td><td data-l="Insurer's adjuster">The insurer</td><td data-l="Alone">You accept theirs</td><td data-l="ClaimOwed">We build our own, line by line</td></tr>
+            <tr><td><b>Who reads your policy</b></td><td data-l="Insurer's adjuster">The insurer, for the insurer</td><td data-l="Alone">Usually nobody</td><td data-l="ClaimOwed">We find every coverage you paid for</td></tr>
+            <tr><td><b>Cost to you</b></td><td data-l="Insurer's adjuster">Free, but they decide the amount</td><td data-l="Alone">Free, plus your time and stress</td><td data-l="ClaimOwed">Nothing unless we get you more</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" style="background:var(--panel)">
+    <div class="wrap">
+      <h2>What kind of damage?</h2>
+      <div class="g6">
+        <a class="panel dmg" href="#check"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 26a8 8 0 0 1 1-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><g fill="var(--brick)"><circle cx="16" cy="34" r="2.5"/><circle cx="25" cy="38" r="2.5"/><circle cx="33" cy="33" r="2.5"/><circle cx="21" cy="44" r="2"/></g></svg><div><h3>Hail &amp; roof</h3><span class="muted small">Dents, missing shingles, leaks</span></div></a>
+        <a class="panel dmg" href="#check"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 24m-5 0a5 5 0 1 0 10 0 5 5 0 1 0-10 0M8 20c4-10 18-14 26-8M40 28c-4 10-18 14-26 8" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M30 10l5 2-3 4M18 38l-5-2 3-4" fill="none" stroke="var(--brick)" stroke-width="3" stroke-linecap="round"/></svg><div><h3>Hurricane &amp; wind</h3><span class="muted small">Wind, wind-driven rain, debris</span></div></a>
+        <a class="panel dmg" href="#check"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6C18 16 12 22 12 30a12 12 0 0 0 24 0c0-8-6-14-12-24z" fill="var(--brick-soft)" stroke="var(--ink)" stroke-width="2.5"/><path d="M18 31a6 6 0 0 0 6 6" stroke="var(--brick)" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><h3>Water &amp; leaks</h3><span class="muted small">Burst pipes, appliance leaks</span></div></a>
+        <a class="panel dmg" href="#check"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c2 8 12 12 12 24a12 12 0 0 1-24 0c0-6 3-9 5-12 1 4 3 6 5 6-2-6 0-12 2-18z" fill="var(--brick)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/></svg><div><h3>Fire &amp; smoke</h3><span class="muted small">Kitchen fires to total loss</span></div></a>
+        <a class="panel dmg" href="#inventory"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="20" width="36" height="14" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><path d="M10 20v-6a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v6M10 34v5M38 34v5" fill="none" stroke="var(--ink)" stroke-width="2.5"/><rect x="18" y="22" width="12" height="8" fill="var(--brick)"/></svg><div><h3>Belongings</h3><span class="muted small">Furniture, clothes, electronics</span></div></a>
+        <a class="panel dmg" href="#partners"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="38" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><g fill="var(--ink)"><rect x="15" y="12" width="6" height="6"/><rect x="27" y="12" width="6" height="6"/><rect x="15" y="23" width="6" height="6"/><rect x="27" y="23" width="6" height="6"/></g><rect x="20" y="34" width="8" height="10" fill="var(--brick)"/></svg><div><h3>Condos &amp; HOAs</h3><span class="muted small">Master-policy building claims</span></div></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap g2">
+      <div>
+        <h2>How our fee works</h2>
+        <p>Most public adjusters take 10 to 20% of your <b>whole</b> settlement, including money the insurer already offered. We charge only on the <b>extra</b> money we recover.</p>
+        <div class="panel">
+          <table>
+            <tbody>
+              <tr><td>Insurer's first offer</td><td class="r">$20,000</td></tr>
+              <tr><td>Final settlement we reach</td><td class="r">$45,000</td></tr>
+              <tr><td>Increase we recovered</td><td class="r">$25,000</td></tr>
+              <tr class="hl"><td>Our fee: 20% of the increase</td><td class="r">$5,000</td></tr>
+            </tbody>
+            <tfoot><tr><td>You keep</td><td class="r">$40,000</td></tr></tfoot>
+          </table>
+          <p class="small muted" style="margin:10px 0 0">Sample numbers. Fees follow each state's rules and caps and are always in your written contract.</p>
+        </div>
+        <p style="margin-top:16px"><a class="btn ghost" href="#calculator">Try your own numbers</a></p>
+      </div>
+      <div class="cando">
+        <h2>What we can and can't do</h2>
+        <div class="panel" style="margin-bottom:14px">
+          <h3><span class="yes">We can</span></h3>
+          <ul><li>Read your whole policy and find coverages you didn't know you had</li><li>Write a detailed, evidence-backed estimate of all the damage</li><li>Negotiate with the insurer and attend inspections with you</li><li>Build your list of damaged belongings</li><li>Request appraisal or file complaints with regulators when needed</li></ul>
+        </div>
+        <div class="panel">
+          <h3>We can't</h3>
+          <ul><li>Get you more than your policy limits</li><li>Give legal advice or sue. If your case needs a lawyer, we'll tell you</li><li>Promise a result. Every claim is different</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band closing">
+    <div class="wrap row" style="justify-content:space-between">
+      <div><h2 style="margin:0">Find out what your claim is really worth.</h2><p style="margin:.4em 0 0">Free, no obligation, and an honest answer in 48 hours.</p></div>
+      <a class="btn" href="#check">Check my claim for free</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLAIM CHECK ============ -->
+<section class="view" data-view="check">
+  <div class="band"><div class="wrap">
+    <h1>Free claim check</h1>
+    <p class="muted">Five short steps. You get an instant first read now, and a licensed adjuster confirms it within 48 hours. <b>Demo: nothing you enter leaves this browser.</b></p>
+    <div class="wiz">
+      <ol class="steps" id="wsteps">
+        <li><i>1</i><span>What happened</span></li>
+        <li><i>2</i><span>Claim status</span></li>
+        <li><i>3</i><span>The numbers</span></li>
+        <li><i>4</i><span>Documents</span></li>
+        <li><i>5</i><span>Contact</span></li>
+        <li><i>✓</i><span>Your result</span></li>
+      </ol>
+      <form class="panel" id="wiz" novalidate>
+        <div class="pane" data-p="0">
+          <h2>What happened?</h2>
+          <div class="choices" id="w-type" style="margin-bottom:18px">
+            <label class="choice"><input type="radio" name="type" value="hail" checked><span>Hail or roof</span></label>
+            <label class="choice"><input type="radio" name="type" value="wind"><span>Hurricane or wind</span></label>
+            <label class="choice"><input type="radio" name="type" value="water"><span>Water or leak</span></label>
+            <label class="choice"><input type="radio" name="type" value="fire"><span>Fire or smoke</span></label>
+            <label class="choice"><input type="radio" name="type" value="other"><span>Something else</span></label>
+          </div>
+          <div class="g2">
+            <div class="field"><label for="w-state">State where the property is</label>
+              <select id="w-state"><option value="TX">Texas</option><option value="FL">Florida</option><option value="CO">Colorado</option><option value="CA">California</option><option value="GA">Georgia</option><option value="OK">Oklahoma</option><option value="LA">Louisiana</option><option value="NY">New York</option><option value="IL">Illinois</option><option value="AR">Arkansas</option><option value="KS">Kansas</option><option value="OT">Another state</option></select></div>
+            <div class="field"><label for="w-prop">Property type</label>
+              <select id="w-prop"><option value="home">House I own</option><option value="condo">Condo unit</option><option value="assoc">Condo or HOA building (board)</option><option value="rental">Rental I own</option><option value="biz">Business property</option></select></div>
+          </div>
+        </div>
+
+        <div class="pane" data-p="1">
+          <h2>Where is your claim right now?</h2>
+          <div class="choices" style="margin-bottom:18px">
+            <label class="choice"><input type="radio" name="status" value="notfiled"><span>Not filed yet</span></label>
+            <label class="choice"><input type="radio" name="status" value="waiting"><span>Filed, still waiting</span></label>
+            <label class="choice"><input type="radio" name="status" value="offer" checked><span>Got an offer that seems low</span></label>
+            <label class="choice"><input type="radio" name="status" value="denied"><span>Denied</span></label>
+            <label class="choice"><input type="radio" name="status" value="paid"><span>Paid, but it didn't cover repairs</span></label>
+          </div>
+          <div class="g2">
+            <div class="field"><label for="w-date">Date the damage happened</label><input type="date" id="w-date"></div>
+            <div class="field"><label for="w-ins">Insurance company</label><input type="text" id="w-ins" placeholder="For example, Sample Mutual"></div>
+          </div>
+        </div>
+
+        <div class="pane" data-p="2">
+          <h2>The numbers, if you have them</h2>
+          <p class="muted">Rough numbers are fine. Leave blank what you don't know.</p>
+          <div class="g2">
+            <div class="field"><label for="w-offer">Insurer offered or paid</label><input type="number" id="w-offer" min="0" step="100" value="6800" inputmode="numeric"><div class="hint">Enter 0 if denied</div></div>
+            <div class="field"><label for="w-est">Contractor estimate(s) for repairs</label><input type="number" id="w-est" min="0" step="100" value="20400" inputmode="numeric"><div class="hint">Use the highest written estimate</div></div>
+            <div class="field"><label for="w-ded">Your deductible</label><input type="number" id="w-ded" min="0" step="100" value="1000" inputmode="numeric"></div>
+            <div class="field"><label for="w-mort">Do you have a mortgage on the property?</label><select id="w-mort"><option value="yes">Yes</option><option value="no">No</option><option value="ns">Not sure</option></select></div>
+          </div>
+        </div>
+
+        <div class="pane" data-p="3">
+          <h2>What documents do you have?</h2>
+          <p class="muted">Tick what you have. You can attach files to see how intake works; in this demo they stay on your device.</p>
+          <div id="w-docs">
+            <label class="check"><input type="checkbox" value="dec" checked> Declarations page (the summary of your coverage)</label>
+            <label class="check"><input type="checkbox" value="policy"> Full policy with endorsements</label>
+            <label class="check"><input type="checkbox" value="letter" checked> Letter or email from the insurer</label>
+            <label class="check"><input type="checkbox" value="photos" checked> Photos or video of the damage</label>
+            <label class="check"><input type="checkbox" value="carrier"> The insurer's estimate</label>
+            <label class="check"><input type="checkbox" value="contractor" checked> A contractor's estimate</label>
+          </div>
+          <div class="field" style="margin-top:12px"><label for="w-files">Attach files (optional)</label><input type="file" id="w-files" multiple><div class="hint" id="w-filelist"></div></div>
+        </div>
+
+        <div class="pane" data-p="4">
+          <h2>Where should your adjuster reach you?</h2>
+          <div class="g2">
+            <div class="field"><label for="w-name">Your name</label><input type="text" id="w-name" autocomplete="name"></div>
+            <div class="field"><label for="w-phone">Phone or email</label><input type="text" id="w-phone" autocomplete="tel"></div>
+            <div class="field"><label for="w-lang">Preferred language</label><select id="w-lang"><option>English</option><option>Español</option></select></div>
+            <div class="field"><label for="w-time">Best time to call</label><select id="w-time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+          </div>
+          <label class="check"><input type="checkbox" id="w-consent"> I agree to be contacted about my claim. I understand this free review creates no obligation and no contract.</label>
+          <div class="err" id="w-err" role="alert"></div>
+        </div>
+
+        <div class="pane" data-p="5" id="w-result" aria-live="polite"></div>
+
+        <div class="navbtns">
+          <button type="button" class="btn ghost" id="w-back">Back</button>
+          <button type="button" class="btn brick" id="w-next">Next</button>
+        </div>
+      </form>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section class="view" data-view="calculator">
+  <div class="band"><div class="wrap">
+    <h1>What would you actually keep?</h1>
+    <p class="muted">Compare taking the insurer's offer, hiring a typical public adjuster and our increase-only fee. Pick a sample case or type your own numbers.</p>
+    <div class="presets" id="c-presets"></div>
+    <div class="calc">
+      <div class="panel">
+        <div class="field"><label for="c-offer">Insurer's offer <span class="num" id="c-offer-v"></span></label><input type="range" id="c-offer" min="0" max="400000" step="100"></div>
+        <div class="field"><label for="c-final">Settlement after we negotiate <span class="num" id="c-final-v"></span></label><input type="range" id="c-final" min="0" max="500000" step="100"></div>
+        <div class="g2">
+          <div class="field"><label for="c-ours">Our fee, % of the increase</label><input type="number" id="c-ours" min="0" max="40" step="1" value="20"></div>
+          <div class="field"><label for="c-typ">Typical adjuster, % of total</label><input type="number" id="c-typ" min="0" max="30" step="1" value="15"></div>
+        </div>
+        <p class="hint">Typical public adjuster fees run 10 to 20% of the total (Florida caps them at 10% for declared emergencies and 20% otherwise). Our default fee rate is a placeholder for testing.</p>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div class="muted">With <span class="brand">ClaimOwed</span> you keep</div>
+        <div class="big num" id="c-keep">$0</div>
+        <div id="c-delta" class="pill" style="margin-top:10px"></div>
+        <div id="c-bars"></div>
+        <div class="legend"><span><i class="k"></i>You keep</span><span><i class="f"></i>Fee</span></div>
+        <div class="note" id="c-note"></div>
+        <details><summary style="font-size:16px">Show the math</summary><div id="c-math" class="small"></div></details>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ DECODER ============ -->
+<section class="view" data-view="decoder">
+  <div class="band"><div class="wrap">
+    <h1>Denial letter decoder</h1>
+    <p class="muted">Paste the letter or email from your insurer. We flag the reasons they gave, explain them in plain English and list the evidence that's often used to challenge them. This is general education, not legal advice. Nothing leaves your browser.</p>
+    <div class="g2">
+      <div class="panel">
+        <label for="d-text">Your insurer's letter</label>
+        <textarea id="d-text"></textarea>
+        <div class="row" style="margin-top:12px"><button class="btn brick" id="d-go" type="button">Decode this letter</button><button class="btn ghost" id="d-sample" type="button">Load sample letter</button><button class="btn ghost" id="d-clear" type="button">Clear</button></div>
+        <p class="small muted" style="margin-top:10px">The sample is a made-up letter from a fictional insurer.</p>
+      </div>
+      <div>
+        <div id="d-sum" class="panel" style="margin-bottom:14px"></div>
+        <div id="d-out"></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ INVENTORY ============ -->
+<section class="view" data-view="inventory">
+  <div class="band"><div class="wrap">
+    <h1>Contents list builder</h1>
+    <p class="muted">Listing every damaged item is the hardest part of a big claim. Half of LA fire survivors in one survey called it difficult (United Policyholders). Add items room by room. We estimate today's replacement cost and the depreciated value the insurer usually pays first.</p>
+    <div class="inv-sum" id="i-sum"></div>
+    <div class="panel">
+      <div class="addrow">
+        <div><label for="i-room">Room</label><select id="i-room"><option>Living room</option><option>Kitchen</option><option>Primary bedroom</option><option>Bedroom 2</option><option>Bathroom</option><option>Garage</option><option>Office</option></select></div>
+        <div><label for="i-item">Item</label><input type="text" id="i-item" placeholder="For example, sectional sofa"></div>
+        <div><label for="i-cat">Type</label><select id="i-cat"></select></div>
+        <div><label for="i-qty">Qty</label><input type="number" id="i-qty" min="1" value="1"></div>
+        <div><label for="i-age">Age (yrs)</label><input type="number" id="i-age" min="0" value="2"></div>
+        <div><label for="i-cost">Cost to replace (each)</label><input type="number" id="i-cost" min="0" step="10" placeholder="0"></div>
+        <button class="btn brick" id="i-add" type="button">Add</button>
+      </div>
+      <div class="row" style="margin-bottom:14px"><span class="muted small">Quick add a typical room:</span><button class="btn ghost sm" type="button" data-kit="Living room">Living room</button><button class="btn ghost sm" type="button" data-kit="Kitchen">Kitchen</button><button class="btn ghost sm" type="button" data-kit="Primary bedroom">Bedroom</button></div>
+      <div class="scroll"><table class="stack" id="i-table"><thead><tr><th>Room</th><th>Item</th><th>Type</th><th class="r">Qty</th><th class="r">Age</th><th class="r">Replacement</th><th class="r">Depreciated</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="row" style="margin-top:14px"><button class="btn ghost sm" id="i-copy" type="button">Copy as spreadsheet (CSV)</button><button class="btn ghost sm" id="i-undo" type="button">Undo last change</button><button class="btn ghost sm" id="i-reset" type="button">Reset to sample</button><span class="small muted" id="i-msg"></span></div>
+      <p class="small muted" style="margin-top:12px">Sample items preloaded. Depreciation is a simple straight-line estimate by item type, capped at 80%. Insurers use their own tables, and many policies pay the rest (the "recoverable depreciation") once you replace the item.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ PORTAL ============ -->
+<section class="view" data-view="portal">
+  <div class="band"><div class="wrap">
+    <div class="row" style="justify-content:space-between"><h1 style="margin:0">Client portal</h1><span class="pill ink">Demo with sample data</span></div>
+    <p class="muted">What a client sees after signing: live status, every document, every message and, at the end, a settlement statement showing where every dollar went.</p>
+    <div class="panel" style="margin-bottom:20px">
+      <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Hail damage · Round Rock, TX</h3><span class="muted small">Claim with Sample Mutual · Adjuster: Dana R., licensed public adjuster (sample)</span></div><span class="pill">Stage 5 of 7: Negotiating</span></div>
+      <div class="track-stages" id="p-track"></div>
+      <div class="stage-names" id="p-names"></div>
+    </div>
+    <div class="g2">
+      <div class="panel">
+        <h3>Our estimate vs the insurer's</h3>
+        <div class="scroll"><table class="stack"><thead><tr><th>Line item</th><th class="r">Insurer</th><th class="r">Ours</th></tr></thead><tbody id="p-lines"></tbody><tfoot id="p-tot"></tfoot></table></div>
+      </div>
+      <div class="panel">
+        <h3>Messages</h3>
+        <div class="msg"><span class="when">Today, 9:12 AM</span><b>Dana R. (your adjuster)</b>Sample Mutual's re-inspection is confirmed for Thursday at 10 AM. I'll be there. You don't need to be, but you're welcome to.</div>
+        <div class="msg"><span class="when">Mon, 4:40 PM</span><b>Dana R.</b>We sent our full estimate with 86 photos and the hail report for your ZIP code on the date of loss. Their estimate left out the decking, the drip edge and the code-required underlayment.</div>
+        <div class="msg"><span class="when">Last week</span><b>System</b>Policy reviewed: replacement-cost coverage confirmed, plus ordinance or law coverage (10% of dwelling limit).</div>
+        <h3 style="margin-top:18px">Documents</h3>
+        <ul class="docs"><li><span>Signed contract (Texas form)</span><span class="muted">Signed</span></li><li><span>Full policy and endorsements</span><span class="muted">Reviewed</span></li><li><span>Our estimate, 42 line items</span><span class="muted">Sent</span></li><li><span>Insurer's estimate</span><span class="muted">Received</span></li><li><span>Photos (86)</span><span class="muted">Uploaded</span></li></ul>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:20px">
+      <h3>Settlement statement, when the claim is paid</h3>
+      <div class="scroll"><table><tbody id="p-stmt"></tbody></table></div>
+      <p class="small muted" style="margin-top:10px">Sample. Funds pass through a licensed trust account and are paid out within 5 business days of the insurer's check clearing.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ MONEY ============ -->
+<section class="view" data-view="money">
+  <div class="band"><div class="wrap">
+    <h1>How the money moves, and how we get paid</h1>
+    <p class="muted">For homeowners and for industry reviewers stress-testing this model. We are paid from the same check the homeowner receives, and only when the claim pays.</p>
+    <div class="panel flowrow" id="m-flow"></div>
+    <h2 style="margin-top:36px">Four layers that protect the fee</h2>
+    <div class="g2">
+      <div class="panel"><span class="pill ink">1</span><h3 style="margin-top:10px">Written contract before work starts</h3><p>The contract is on the state's required form and states the fee. We send the insurer a letter of representation, so settlement paperwork flows through us and we know when money moves. We take no fees before settlement; Virginia forbids them.</p></div>
+      <div class="panel"><span class="pill ink">2</span><h3 style="margin-top:10px">Named on the check, where allowed</h3><p>The check is payable jointly to the homeowner, our firm and any mortgage company, so nobody can cash it alone. New York requires insurers to name the adjuster on the client's written direction. Illinois lets the contract name the adjuster as co-payee. Maryland allows co-payee checks.</p></div>
+      <div class="panel"><span class="pill ink">3</span><h3 style="margin-top:10px">Licensed trust account</h3><p>The endorsed check is deposited into a trust (escrow) account. We deduct the agreed fee and send the rest with a line-by-line statement. California requires this for any funds an adjuster holds.</p></div>
+      <div class="panel"><span class="pill ink">4</span><h3 style="margin-top:10px">Enforceable contract as backstop</h3><p>If an insurer pays the homeowner directly, the fee is still owed under a signed, state-approved contract. Some carriers, such as Florida's Citizens, have reportedly stopped naming adjusters on checks, so this layer matters there.</p></div>
+    </div>
+    <h2 style="margin-top:36px">State rules we've found so far</h2>
+    <div class="scroll panel" style="padding:0"><table class="stack"><thead><tr><th>State</th><th>What the rules say</th><th>Effect on us</th></tr></thead><tbody id="m-states"></tbody></table></div>
+    <p class="small muted" style="margin-top:8px">From statutes, regulator bulletins and trade press. To be verified by insurance-regulatory counsel. Not legal advice.</p>
+    <h2 style="margin-top:36px">Questions for industry reviewers</h2>
+    <p>These are the assumptions we most want challenged. Use the "Reviewer notes" button at the bottom right to jot answers as you browse.</p>
+    <ol class="panel" style="padding-left:40px" id="m-qs"></ol>
+  </div></div>
+</section>
+
+<!-- ============ PARTNERS ============ -->
+<section class="view" data-view="partners">
+  <div class="band"><div class="wrap">
+    <h1>Work with us</h1>
+    <p class="muted">We don't pay or take referral fees. Many states restrict them, and they erode trust. Partnerships run on mutual value: your clients get represented, and you keep the relationship.</p>
+    <div class="g2" id="pt-cards"></div>
+    <div class="panel" style="margin-top:24px">
+      <h2>Talk to our partnerships team</h2>
+      <form id="pt-form" class="g2" novalidate>
+        <div class="field"><label for="pt-name">Name</label><input type="text" id="pt-name"></div>
+        <div class="field"><label for="pt-org">Organization</label><input type="text" id="pt-org"></div>
+        <div class="field"><label for="pt-type">You are a</label><select id="pt-type"><option>Condo association or HOA board</option><option>Property manager</option><option>Commercial insurance broker</option><option>Property insurance attorney</option><option>Mortgage servicer</option><option>Licensed public adjuster</option><option>Other</option></select></div>
+        <div class="field"><label for="pt-contact">Email or phone</label><input type="text" id="pt-contact"></div>
+        <div style="grid-column:1/-1"><button class="btn brick" type="submit">Send</button> <span class="small muted" id="pt-msg" role="status"></span></div>
+      </form>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="view" data-view="faq">
+  <div class="band"><div class="wrap" style="max-width:860px">
+    <h1>Questions people ask us first</h1>
+    <div id="faq-list"></div>
+  </div></div>
+</section>
+
+</main>
+
+<footer class="band">
+  <div class="wrap cols">
+    <div><div class="logo" style="margin-bottom:10px"><span class="brand">ClaimOwed</span></div><p>Licensed public adjusters for homeowners, condo associations and businesses. We work for policyholders, never for insurance companies.</p><p class="small" style="opacity:.75">Concept draft. "ClaimOwed" is a placeholder name. Not yet a licensed public adjusting firm, not a law firm, and nothing here is legal advice. Statistics cite their sources; all other figures are samples. License numbers will be shown for each state once issued.</p></div>
+    <div><b>For homeowners</b><ul><li><a href="#check">Free claim check</a></li><li><a href="#calculator">What you keep</a></li><li><a href="#decoder">Denial decoder</a></li><li><a href="#inventory">Contents list</a></li></ul></div>
+    <div><b>Company</b><ul><li><a href="#money">How we get paid</a></li><li><a href="#partners">Partners</a></li><li><a href="#portal">Client portal demo</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  </div>
+</footer>
+
+<button class="btn brick notes-btn" id="n-btn" type="button">Reviewer notes</button>
+<div class="panel notes" id="n-panel">
+  <label for="n-text">Your notes on this concept</label>
+  <textarea id="n-text" placeholder="What would break this in the real world?"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn sm" id="n-copy" type="button">Copy notes</button><button class="btn ghost sm" id="n-close" type="button">Close</button><span class="small muted" id="n-msg"></span></div>
+  <p class="small muted" style="margin:8px 0 0">Saved in this browser only. Copy them and send them back to us.</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
