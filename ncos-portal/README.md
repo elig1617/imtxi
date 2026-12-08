@@ -125,6 +125,29 @@ emailed link and land on `/admin`. They do not need to be a SmartSuite Contact.
 |---|---|---|
 | ![](docs/screenshots/7-admin-account.png) | ![](docs/screenshots/8-admin-access.png) | ![](docs/screenshots/9-admin-audit.png) |
 
+## Testing the SmartSuite key (review site)
+
+The admin Sync health page has a **Test SmartSuite connection** button. It
+reads the first 20 records of each portal table (about 6 API calls), runs them
+through the same field allow-list as the sync, and shows per table whether it
+answered, how many records were read, and which expected fields are missing or
+always empty. It never shows or stores record contents (only a `sync_runs`
+row, so the calls count toward the budget), so it is safe in review mode and
+the sample data and sample sign-in stay as they are. Code: `src/sync/check.ts`.
+
+To put the key in:
+1. Netlify → **ncos-portal-review** → Site configuration → Environment
+   variables → **Add a variable** → Add a single variable.
+2. Key `SMARTSUITE_API_KEY`; value = the key; tick **Contains secret values**;
+   scope **Functions**; deploy context **Production**. (`SMARTSUITE_WORKSPACE_ID`
+   is already set to `sf5kztt0`.)
+3. Deploys → **Trigger deploy → Deploy project**. A new variable only applies
+   to deploys made after it.
+4. Sign in as the sample admin → Sync health → **Test SmartSuite connection**.
+
+The review site is testing with the current key, which is also in the Make
+scenarios. Rotate it (see "Going live") before any customer is invited.
+
 ## Run it locally
 
 Needs Node 22+ and a Postgres.

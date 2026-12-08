@@ -185,3 +185,13 @@ test("review mode: the sample admin button signs in to the admin area", async ()
     await ctx.close();
   }
 });
+
+test("connection test button: with no key it says so, calls nothing, and is logged", async () => {
+  const { ctx, page } = await signIn(ADMIN, /\/admin$/);
+  await page.getByRole("button", { name: "Test SmartSuite connection" }).click();
+  await page.getByText("SMARTSUITE_API_KEY is not set").waitFor();
+  const [{ n }] = await sql()<{ n: number }[]>`
+    SELECT count(*)::int AS n FROM access_log WHERE email = ${ADMIN} AND event = 'admin_test_connection'`;
+  assert.ok(n >= 1);
+  await ctx.close();
+});

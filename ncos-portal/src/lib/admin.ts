@@ -4,6 +4,7 @@ import { TABLES } from "./allowlist.ts";
 import { HISTORY_MONTHS } from "./data.ts";
 import { sql } from "./db.ts";
 import { normalizeEmail } from "./tokens.ts";
+import { testConnection, type ConnectionTestResult } from "../sync/check.ts";
 
 /**
  * Admin-only reads and writes. Every function takes an AdminViewer, which
@@ -230,4 +231,9 @@ export async function auditLog(
     LIMIT ${AUDIT_PAGE_SIZE + 1} OFFSET ${(page - 1) * AUDIT_PAGE_SIZE}`;
   const events = (await db<{ event: string }[]>`SELECT DISTINCT event FROM access_log ORDER BY event`).map((r) => r.event);
   return { rows: rows.slice(0, AUDIT_PAGE_SIZE), page, more: rows.length > AUDIT_PAGE_SIZE, events };
+}
+
+/** SmartSuite connection test (counts and field names only). Admins only. */
+export async function runConnectionTest(_admin: AdminViewer): Promise<ConnectionTestResult> {
+  return testConnection();
 }

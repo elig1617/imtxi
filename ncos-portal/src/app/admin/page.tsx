@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { fmtStamp } from "@/components/format.ts";
 import { Card, requireAdmin, Stat, th, theadCls } from "@/components/admin.tsx";
+import { ConnectionTest } from "@/components/ConnectionTest.tsx";
 import { syncHealth } from "@/lib/admin.ts";
 
 export const metadata: Metadata = { title: "Sync health" };
@@ -104,6 +105,10 @@ export default async function AdminHome() {
         </Card>
       </div>
 
+      <Card title="SmartSuite connection test" className="mt-6">
+        <ConnectionTest />
+      </Card>
+
       <Card title="Recent runs" className="mt-6 overflow-x-auto p-0">
         <table className="min-w-full divide-y divide-line text-sm">
           <thead className={theadCls}>
@@ -118,7 +123,7 @@ export default async function AdminHome() {
             {h.runs.map((r) => (
               <tr key={r.id}>
                 <td className={`${th} whitespace-nowrap`}>{fmtStamp(r.started_at)}</td>
-                <td className={th}>{r.mode}</td>
+                <td className={th}>{r.mode === "connection-test" ? "connection test" : r.mode}</td>
                 <td className={th}>
                   {!r.finished_at ? <span className="text-sky-700">running</span> : r.ok ? <span className="text-emerald-700">OK</span> : r.error?.includes("skipped") ? <span className="text-amber-700">skipped</span> : <span className="font-medium text-rose-700">failed</span>}
                 </td>

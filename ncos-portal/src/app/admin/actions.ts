@@ -1,7 +1,8 @@
 "use server";
 
 import { notFound, redirect } from "next/navigation";
-import { addInvite, revokeInvite } from "@/lib/admin.ts";
+import { addInvite, revokeInvite, runConnectionTest } from "@/lib/admin.ts";
+import type { ConnectionTestResult } from "@/sync/check.ts";
 import { getAdmin, logEvent } from "@/lib/auth.ts";
 
 /**
@@ -31,4 +32,16 @@ export async function revokeAction(formData: FormData): Promise<void> {
   if (!r.ok) back(formData.get("returnTo"), { error: r.error });
   await logEvent("admin_revoke", admin.email, null, r.email);
   back(formData.get("returnTo"), { done: `Revoked ${r.email} and signed them out` });
+}
+
+/** For useActionState: (previous result, form) → new result. */
+export async function testConnectionAction(
+  _prev: ConnectionTestResult | null,
+  _form: FormData,
+): Promise<ConnectionTestResult> {
+  const admin = await getAdmin();
+  if (!admin) notFound();
+  const r = await runConnectionTest(admin);
+  await logEvent("admin_test_connection", admin.email, null, r.reason ?? (r.ok ? "ok" : "failed"));
+  return r;
 }
