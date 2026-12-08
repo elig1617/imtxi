@@ -1,0 +1,151 @@
+# NCOS Customer Portal
+
+A read-only, logged-in portal where a Northcoast Orthopedic Sales customer sees
+their own orders, delivery status, tracking and payment status.
+
+![Orders](docs/screenshots/2-orders.png)
+
+| Login | Order detail | Mobile |
+|---|---|---|
+| ![](docs/screenshots/1-login.png) | ![](docs/screenshots/3-order-detail.png) | ![](docs/screenshots/4-order-detail-mobile.png) |
+
+*(Screenshots use the fake demo data from `npm run db:seed-demo`.)*
+
+## How it works
+
+```
+SmartSuite ──(sync, allow-listed fields only)──▶ Postgres mirror ──▶ Next.js pages
+   ▲                                                                   ▲
+   └── only the sync functions hold the API key        browser never talks to SmartSuite
+```
+
+| Piece | Where |
+|---|---|
+| **Field allow-list.** The only place that decides what may leave SmartSuite | `src/lib/allowlist.ts` |
+| Schema (columns = allow-list, enforced by a test) | `db/migrations/001_init.sql` |
+| SmartSuite client (all REST API assumptions live here) | `src/sync/smartsuite.ts` |
+| Projection + value parsing | `src/sync/normalize.ts` |
+| Sync runner (incremental / full / single-account) | `src/sync/run.ts` |
+| Scheduled functions | `netlify/functions/` |
+| Magic-link auth + sessions | `src/lib/auth.ts` |
+| Every read query (all take a `Viewer`, none take an account id) | `src/lib/data.ts` |
+| Pages | `src/app/` |
+
+## Where this differs from the build plan, and why
+
+These came out of checking the plan against the **live** SmartSuite schema on 8 Dec 2026.
+
+1. **Ship-To is NOT shown.** The plan suggested showing `Shipping To` (`s2a8cc793d`).
+   Customer Orders has a *Ship To Type* field whose options include **"Veteran (home
+   delivery)"**, so `Shipping To`, `Shipping Address` and `Attention To` can hold a
+   veteran's name and home address. All three are on the forbidden list.
+2. **Shipments also carry veteran data.** Receiver name, address, phone, email,
+   signature and delivery photo. All forbidden. Only tracking number, carrier,
+   dates and carrier status are synced.
+3. **Being a Contact is not enough to log in. There is an invite list.**
+   Some Contacts are veterans themselves (VA orders list the patient as the
+   Contact in `LAST, FIRST MI` form). With account-wide visibility, any Contact
+   linked to "VA Fargo" could otherwise see every VA Fargo order. Login requires
+   **both** a synced Contact with that email **and** an entry in `portal_invites`,
+   which you control (`npm run invite`). Nothing changes in SmartSuite.
+4. **Contacts sync only email + account links.** No name and no phone, for the same reason.
+5. **A Contact can belong to several Accounts** (`s7b2a28d80` is multi-link). The
+   portal shows all of them and adds an Account column when there is more than one.
+6. **API quota.** The plan's "~20 calls every 10 minutes" works out to ~86,000
+   calls/month against a 100k plan Make already nearly fills. Instead:
+   - order/line/shipment/contact changes every **20 min, business hours, Mon–Fri**
+   - accounts and products only in the **nightly** full reconcile
+   - a hard **monthly budget** (`SYNC_MONTHLY_CALL_BUDGET`, default 12,000). The
+     sync skips itself once it is reached.
+   Expected use: roughly 5–8k calls/month. Check `sync_runs.api_calls` after the first week.
+7. **Nightly reconcile runs as a background function.** ~1,100 orders is ~70
+   pages, too long for a 30-second scheduled function.
+8. **Sign-in links need a button press.** Outlook Safe Links and similar
+   scanners open every link in an email; a one-click link would be used up
+   before the person saw it.
+9. **Soft-delete safety.** If a full pull returns under 80% of what the mirror
+   holds, the reconcile refuses to mark anything deleted and records an error.
+
+## Security properties (each one has a test)
+
+- Card fields (`s64fce1a82`, the Contacts "Lookup" `sb3b739f73`), attachments,
+  fax text, order notes and all veteran-identifying fields are in `FORBIDDEN`;
+  the module refuses to load if one is added to an allow-list.
+- The sync test feeds records **full of card numbers, veteran names and home
+  addresses** and then searches the *entire database* for them. None get in.
+- The schema test fails if any table has a column the allow-list doesn't name.
+- Account A cannot see B by the list, search, filters, editing the order id in the
+  URL (404, same as a non-existent id, and nothing in the raw HTML/RSC payload),
+  forged/tampered cookies, or replayed/expired links.
+- Revoking an invite, or re-pointing a Contact in SmartSuite, takes effect on the
+  next request (access is re-checked every time, from the server-side session).
+- Sign-in tokens and session ids are stored only as SHA-256 hashes. Links are
+  single-use, 15 min. Sessions last 8 h and are revoked server-side on sign-out.
+- The login form gives the same answer and timing for known and unknown emails;
+  rate-limited per email (3 / 15 min) and IP (10 / 15 min).
+- Pages are `Cache-Control: private, no-store`; CSP, `frame-ancestors 'none'`,
+  `Referrer-Policy: same-origin`.
+- `access_log` records logins, sign-outs, list views, order views and denied lookups.
+
+**Honest caveat:** SmartSuite's REST list endpoint returns whole records, so
+forbidden fields are present *in memory* during a sync, for the moment it takes
+to project them. They are never stored, logged or passed on. If SmartSuite
+supports field selection on that endpoint, add it in `smartsuite.ts`.
+
+## Run it locally
+
+Needs Node 22+ and a Postgres.
+
+```bash
+npm install
+cp .env.example .env.local        # set DATABASE_URL
+npm run db:migrate
+npm run db:seed-demo              # fake data: buyer-a@example.com / buyer-b@example.com
+npm run dev
+```
+
+With no Postmark settings, the sign-in link is printed in the `npm run dev` console.
+
+```bash
+npm test          # unit + database tests (needs TEST_DATABASE_URL or the default local one)
+npm run e2e       # isolation gate in a real browser, against a running build on :3100
+```
+
+## Going live: what Eli does
+
+1. **Rotate the SmartSuite API key first.** The current one is in plain text in
+   Make scenarios 6031457, 6083677, 6533446, 6535083, 6533477, 6983020. Generate a
+   new key, re-point those scenarios, and give *only* the new one to the portal.
+   Better still, a dedicated SmartSuite user with read-only access for the portal.
+2. **Netlify:** new site from this code, add **Netlify DB** (provides
+   `NETLIFY_DATABASE_URL`). Set environment variables (see `.env.example`):
+   `SMARTSUITE_API_KEY`, `SMARTSUITE_WORKSPACE_ID=sf5kztt0`, `APP_URL`,
+   `POSTMARK_SERVER_TOKEN`, `EMAIL_FROM`, `SYNC_TRIGGER_SECRET` (any long random string).
+   Scope secrets to *Production* only, so deploy previews can't sync real data.
+3. **Postmark:** create a server, verify the sending domain (SPF/DKIM), use the
+   transactional stream. Click/open tracking stays off (the code sets this).
+4. **First sync, one account** (plan step 2), from a machine with the env vars:
+   ```bash
+   npm run sync -- --full --account <VA Fargo account record id>
+   ```
+   Compare row counts with SmartSuite. If the SmartSuite REST shapes differ
+   from what `smartsuite.ts` expects, this is where it shows. The run records
+   an error, nothing half-written becomes visible.
+5. **Full sync:** `npm run sync -- --full`. After that, the schedule takes over.
+6. **Pilot invites (two accounts, one VA, one Private):**
+   ```bash
+   npm run invite -- add purchasing.agent@va.gov --by "Eli" --note "Fargo pilot"
+   npm run invite -- list
+   ```
+7. Spot-check ~12 orders' payment status against QuickBooks before telling
+   customers the portal shows balances.
+
+## Moving this into its own repository
+
+It was built in a folder on a branch of the `imtxi` repo only because the build
+session could not create a new repo. To move it with its history:
+
+```bash
+git subtree split --prefix=ncos-portal -b ncos-portal-only
+git push git@github.com:<you>/ncos-customer-portal.git ncos-portal-only:main
+```
