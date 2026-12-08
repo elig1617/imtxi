@@ -238,3 +238,37 @@ test("order pages are never cacheable and never leak a referrer", async () => {
   assert.match(r.headers()["content-security-policy"], /frame-ancestors 'none'/);
   await ctx.close();
 });
+
+test("review mode: sample sign-in buttons work and are scoped like any login", async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}/login`);
+  assert.ok(await page.getByText("Review copy: sample data only").isVisible());
+  await page.getByRole("button", { name: "Sign in as Sample Private Clinic" }).click();
+  await page.waitForURL(/\/orders$/);
+  const t = await page.locator("body").innerText();
+  for (const po of B_PO) assert.ok(t.includes(po));
+  for (const po of A_PO) assert.ok(!t.includes(po), `LEAK: ${po}`);
+  await ctx.close();
+});
+
+test("review mode: sample sign-in disappears and is refused once a real account exists", async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}/login`);
+  const button = page.getByRole("button", { name: "Sign in as Sample VA Medical Center" });
+  await button.waitFor();
+  // A real account arrives (first sync) while the page is open.
+  await sql()`INSERT INTO accounts (id, name) VALUES ('realacct00000000000001', 'VA Fargo')`;
+  try {
+    await button.click(); // stale button: the server must still refuse
+    await page.waitForURL(/\/login$/);
+    await page.goto(`${BASE}/orders`);
+    assert.match(page.url(), /\/login$/);
+    await page.goto(`${BASE}/login`);
+    assert.equal(await page.getByRole("button", { name: /Sign in as Sample/ }).count(), 0);
+  } finally {
+    await sql()`DELETE FROM accounts WHERE id = 'realacct00000000000001'`;
+    await ctx.close();
+  }
+});

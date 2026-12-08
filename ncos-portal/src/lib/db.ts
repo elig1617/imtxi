@@ -1,6 +1,7 @@
 /**
  * Postgres connection. Shared by the web app, the sync and the scripts.
- * Reads DATABASE_URL, or NETLIFY_DATABASE_URL when on Netlify DB.
+ * Reads DATABASE_URL, or NETLIFY_DB_URL (Netlify Database, provisioned because
+ * @netlify/database is a dependency), or the legacy NETLIFY_DATABASE_URL.
  */
 import postgres from "postgres";
 
@@ -9,8 +10,8 @@ type Sql = ReturnType<typeof postgres>;
 const g = globalThis as unknown as { __ncosSql?: Sql };
 
 export function databaseUrl(): string {
-  const url = process.env.DATABASE_URL || process.env.NETLIFY_DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL (or NETLIFY_DATABASE_URL) is not set");
+  const url = process.env.DATABASE_URL || process.env.NETLIFY_DB_URL || process.env.NETLIFY_DATABASE_URL;
+  if (!url) throw new Error("DATABASE_URL (or NETLIFY_DB_URL) is not set");
   return url;
 }
 

@@ -3,6 +3,7 @@ import { cookies, headers } from "next/headers";
 import { after } from "next/server";
 import { cache } from "react";
 import { sql } from "./db.ts";
+import { DEMO_BUYERS, demoAllowed, type DemoBuyer } from "./demo.ts";
 import { sendMagicLink } from "./email.ts";
 import { hashSecret, looksLikeSecret, newSecret, normalizeEmail } from "./tokens.ts";
 
@@ -122,14 +123,23 @@ export async function consumeMagicLink(token: unknown): Promise<boolean> {
     WHERE token_hash = ${hashSecret(token)} AND used_at IS NULL AND expires_at > now()
     RETURNING email`;
   if (!row) return false;
-  if ((await accessFor(row.email)).length === 0) {
-    await logEvent("denied", row.email);
+  return openSession(row.email);
+}
+
+/**
+ * Opens a session for an email after re-checking access. Shared by the
+ * magic link and (review mode only) the sample sign-in.
+ */
+async function openSession(email: string): Promise<boolean> {
+  const db = sql();
+  if ((await accessFor(email)).length === 0) {
+    await logEvent("denied", email);
     return false;
   }
   const sessionSecret = newSecret();
   await db`
     INSERT INTO sessions (id_hash, email, expires_at)
-    VALUES (${hashSecret(sessionSecret)}, ${row.email}, now() + ${`${SESSION_TTL_HOURS} hours`}::interval)`;
+    VALUES (${hashSecret(sessionSecret)}, ${email}, now() + ${`${SESSION_TTL_HOURS} hours`}::interval)`;
   const jar = await cookies();
   jar.set(SESSION_COOKIE, sessionSecret, {
     httpOnly: true,
@@ -138,8 +148,15 @@ export async function consumeMagicLink(token: unknown): Promise<boolean> {
     path: "/",
     maxAge: SESSION_TTL_HOURS * 3600,
   });
-  await logEvent("login", row.email);
+  await logEvent("login", email);
   return true;
+}
+
+/** Review mode only: sign in as a sample buyer. Refused unless demoAllowed(). */
+export async function demoSignIn(which: unknown): Promise<boolean> {
+  if (typeof which !== "string" || !(which in DEMO_BUYERS)) return false;
+  if (!(await demoAllowed())) return false;
+  return openSession(DEMO_BUYERS[which as DemoBuyer].email);
 }
 
 /**

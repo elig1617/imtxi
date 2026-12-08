@@ -7,6 +7,10 @@ import type { Config } from "@netlify/functions";
 import { runSync } from "../../src/sync/run.ts";
 
 const incrementalSync = async () => {
+  if (process.env.PORTAL_DEMO === "1") {
+    console.log("Review mode (PORTAL_DEMO=1): sync disabled");
+    return new Response(null, { status: 204 });
+  }
   const r = await runSync({ mode: "incremental", log: console.log });
   console.log(JSON.stringify(r));
 };

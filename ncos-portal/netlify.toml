@@ -1,10 +1,11 @@
 [build]
-  command = "npm run db:migrate && npm run build"
+  # Our own migration runner (db/migrations), then sample data in review mode only.
+  # seed-demo refuses to run on a database holding real accounts.
+  command = "npm run db:migrate && if [ \"$PORTAL_DEMO\" = \"1\" ]; then npm run db:seed-demo; fi && npm run build"
   publish = ".next"
 
 [functions]
   node_bundler = "esbuild"
-  # postgres is pure JS; bundle it.
 
-# Deploy previews and branch deploys must not run the sync against production
-# data. Give them their own DATABASE_URL (or none) in the Netlify UI.
+# Secrets (SMARTSUITE_API_KEY, POSTMARK_SERVER_TOKEN, SYNC_TRIGGER_SECRET) are set
+# in the Netlify UI, scoped to Production, never in this file.

@@ -117,11 +117,23 @@ npm run e2e       # isolation gate in a real browser, against a running build on
    Make scenarios 6031457, 6083677, 6533446, 6535083, 6533477, 6983020. Generate a
    new key, re-point those scenarios, and give *only* the new one to the portal.
    Better still, a dedicated SmartSuite user with read-only access for the portal.
-2. **Netlify:** new site from this code, add **Netlify DB** (provides
-   `NETLIFY_DATABASE_URL`). Set environment variables (see `.env.example`):
-   `SMARTSUITE_API_KEY`, `SMARTSUITE_WORKSPACE_ID=sf5kztt0`, `APP_URL`,
-   `POSTMARK_SERVER_TOKEN`, `EMAIL_FROM`, `SYNC_TRIGGER_SECRET` (any long random string).
-   Scope secrets to *Production* only, so deploy previews can't sync real data.
+2. **Put the keys in Netlify, not in the code and not in chat.** Netlify →
+   project → Site configuration → Environment variables → Add a variable.
+   For each secret: tick **Contains secret values**, scope **Functions only**,
+   deploy context **Production** only.
+   | Variable | Value |
+   |---|---|
+   | `SMARTSUITE_API_KEY` | the new, rotated key (secret) |
+   | `SMARTSUITE_WORKSPACE_ID` | `sf5kztt0` |
+   | `POSTMARK_SERVER_TOKEN` | from Postmark (secret) |
+   | `EMAIL_FROM` | e.g. `Northcoast Orthopedic Sales <portal@northcoastorthopedics.com>` |
+   | `SYNC_TRIGGER_SECRET` | any long random string (secret) |
+   | `APP_URL` | the portal's public URL |
+   There is deliberately no admin page for keys: a page that stores the
+   SmartSuite key would put access to every order behind one web login.
+   The database is Netlify Database: provisioned automatically because
+   `@netlify/database` is a dependency; the app reads `NETLIFY_DB_URL`.
+   **Remove `PORTAL_DEMO`** (see "Review mode" below).
 3. **Postmark:** create a server, verify the sending domain (SPF/DKIM), use the
    transactional stream. Click/open tracking stays off (the code sets this).
 4. **First sync, one account** (plan step 2), from a machine with the env vars:
@@ -139,6 +151,25 @@ npm run e2e       # isolation gate in a real browser, against a running build on
    ```
 7. Spot-check ~12 orders' payment status against QuickBooks before telling
    customers the portal shows balances.
+
+## Review mode (`PORTAL_DEMO=1`)
+
+The review copy at https://ncos-portal-review.netlify.app runs with
+`PORTAL_DEMO=1`:
+- the build loads fake sample data (`scripts/seed-demo.ts`, which refuses to
+  run on a database with real accounts);
+- the login page offers one-click sign-in as a sample buyer, with no email needed;
+- a banner says "Review copy: sample data only";
+- the sync functions do nothing.
+
+The sample sign-in is allowed only while **every** account in the database is
+a sample one (`src/lib/demo.ts`). The first real sync switches it off even if
+`PORTAL_DEMO` was left on. To go live: delete `PORTAL_DEMO`, add the keys above,
+redeploy, then run the first sync.
+
+The Netlify project is behind **Netlify team login** (Project configuration →
+Access & security → Visitor access), so only members of the `ncos` Netlify
+team can open it.
 
 ## Moving this into its own repository
 

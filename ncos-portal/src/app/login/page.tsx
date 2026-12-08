@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { requestLinkAction } from "@/app/actions.ts";
+import { demoSignInAction, requestLinkAction } from "@/app/actions.ts";
 import { AuthCard } from "@/components/AuthCard.tsx";
 import { getViewer } from "@/lib/auth.ts";
+import { DEMO_BUYERS, demoAllowed } from "@/lib/demo.ts";
 
 export const metadata: Metadata = { title: "Sign in" };
 
 export default async function LoginPage(props: PageProps<"/login">) {
   if (await getViewer()) redirect("/orders");
   const sp = await props.searchParams;
+  const demo = await demoAllowed();
   return (
     <AuthCard title="Sign in">
       {sp.error === "link" && (
@@ -43,6 +45,25 @@ export default async function LoginPage(props: PageProps<"/login">) {
           Email me a sign-in link
         </button>
       </form>
+      {demo && (
+        <div className="border-t border-line pt-4">
+          <p className="font-medium text-ink">Review copy: sign in with sample data</p>
+          <p className="mt-1">No email needed. These buttons exist only while the portal holds sample data.</p>
+          <div className="mt-3 grid gap-2">
+            {Object.entries(DEMO_BUYERS).map(([key, b]) => (
+              <form key={key} action={demoSignInAction}>
+                <input type="hidden" name="buyer" value={key} />
+                <button
+                  type="submit"
+                  className="w-full rounded-md border border-brand px-4 py-2 font-medium text-brand hover:bg-accent"
+                >
+                  Sign in as {b.label}
+                </button>
+              </form>
+            ))}
+          </div>
+        </div>
+      )}
     </AuthCard>
   );
 }

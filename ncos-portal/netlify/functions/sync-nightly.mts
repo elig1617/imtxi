@@ -5,6 +5,10 @@
 import type { Config } from "@netlify/functions";
 
 const startNightlyReconcile = async () => {
+  if (process.env.PORTAL_DEMO === "1") {
+    console.log("Review mode (PORTAL_DEMO=1): sync disabled");
+    return new Response(null, { status: 204 });
+  }
   const base = process.env.URL;
   const secret = process.env.SYNC_TRIGGER_SECRET;
   if (!base || !secret) {

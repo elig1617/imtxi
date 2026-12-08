@@ -11,6 +11,10 @@ function secretOk(given: string | null): boolean {
 }
 
 const fullReconcile = async (req: Request) => {
+  if (process.env.PORTAL_DEMO === "1") {
+    console.log("Review mode (PORTAL_DEMO=1): sync disabled");
+    return new Response(null, { status: 204 });
+  }
   if (req.method !== "POST" || !secretOk(req.headers.get("x-sync-secret"))) {
     return new Response("Not found", { status: 404 });
   }
