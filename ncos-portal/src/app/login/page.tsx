@@ -5,6 +5,8 @@ import { AuthCard } from "@/components/AuthCard.tsx";
 import { DEMO_ADMIN } from "@/lib/admins.ts";
 import { getAdmin, getViewer } from "@/lib/auth.ts";
 import { DEMO_BUYERS, demoAllowed } from "@/lib/demo.ts";
+import { staffCodeEnabled } from "@/lib/staffcode.ts";
+import Link from "next/link";
 
 export const metadata: Metadata = { title: "Sign in" };
 
@@ -47,6 +49,13 @@ export default async function LoginPage(props: PageProps<"/login">) {
           Email me a sign-in link
         </button>
       </form>
+      {staffCodeEnabled() && (
+        <p className="text-center text-xs">
+          <Link href="/login/staff" className="text-ink-soft underline underline-offset-2 hover:text-brand">
+            Staff sign-in with code
+          </Link>
+        </p>
+      )}
       {demo && (
         <div className="border-t border-line pt-4">
           <p className="font-medium text-ink">Review copy: sign in with sample data</p>

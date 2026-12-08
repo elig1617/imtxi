@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { consumeMagicLink, demoSignIn, endSession, requestMagicLink } from "@/lib/auth.ts";
+import { consumeMagicLink, demoSignIn, endSession, requestMagicLink, staffCodeSignIn } from "@/lib/auth.ts";
 
 export async function requestLinkAction(formData: FormData): Promise<void> {
   await requestMagicLink(formData.get("email"));
@@ -23,4 +23,10 @@ export async function signOutAction(): Promise<void> {
 export async function demoSignInAction(formData: FormData): Promise<void> {
   const kind = await demoSignIn(formData.get("buyer"));
   redirect(kind === "admin" ? "/admin" : kind === "customer" ? "/orders" : "/login");
+}
+
+/** TEMPORARY staff code sign-in (STAFF_SIGNIN_CODE). Admins only. */
+export async function staffSignInAction(formData: FormData): Promise<void> {
+  const r = await staffCodeSignIn(formData.get("email"), formData.get("code"));
+  redirect(r === "ok" ? "/admin" : `/login/staff?error=${r}`);
 }

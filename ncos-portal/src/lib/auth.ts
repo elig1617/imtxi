@@ -6,6 +6,7 @@ import { sql } from "./db.ts";
 import { DEMO_ADMIN, isAdminEmail } from "./admins.ts";
 import { DEMO_BUYERS, demoAllowed, type DemoBuyer } from "./demo.ts";
 import { sendMagicLink } from "./email.ts";
+import { checkStaffCode } from "./staffcode.ts";
 import { hashSecret, looksLikeSecret, newSecret, normalizeEmail } from "./tokens.ts";
 
 const TOKEN_TTL_MIN = 15;
@@ -179,6 +180,18 @@ export async function demoSignIn(which: unknown): Promise<SessionKind | null> {
   if (typeof which !== "string" || !(which === "admin" || Object.hasOwn(DEMO_BUYERS, which))) return null;
   if (!(await demoAllowed())) return null;
   return openSession(which === "admin" ? DEMO_ADMIN.email : DEMO_BUYERS[which as DemoBuyer].email);
+}
+
+/**
+ * TEMPORARY: admin sign-in with STAFF_SIGNIN_CODE, before email works.
+ * See src/lib/staffcode.ts. Returns "locked" or "wrong" without saying which part failed.
+ */
+export async function staffCodeSignIn(rawEmail: unknown, rawCode: unknown): Promise<"ok" | "locked" | "wrong"> {
+  const r = await checkStaffCode(rawEmail, rawCode, await clientIp());
+  if (!r.ok) return r.reason === "locked" ? "locked" : "wrong";
+  if ((await openSession(r.email)) !== "admin") return "wrong";
+  await logEvent("staff_code_login", r.email);
+  return "ok";
 }
 
 /** The live session's email, or null. Shared by getViewer() and getAdmin(). */

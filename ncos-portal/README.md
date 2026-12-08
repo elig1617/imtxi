@@ -125,6 +125,16 @@ emailed link and land on `/admin`. They do not need to be a SmartSuite Contact.
 |---|---|---|
 | ![](docs/screenshots/7-admin-account.png) | ![](docs/screenshots/8-admin-access.png) | ![](docs/screenshots/9-admin-audit.png) |
 
+## Temporary staff sign-in code (until Postmark)
+
+While `STAFF_SIGNIN_CODE` is set in Netlify (secret, at least 16 characters),
+the login page shows a small **Staff sign-in with code** link. It accepts only
+addresses in `PORTAL_ADMIN_EMAILS` with that code, and locks out an IP after 5
+wrong tries (and everyone after 20 in an hour). It exists so Eli can demo real
+data before email sign-in works. The admin page shows a warning while it is on.
+**Delete `STAFF_SIGNIN_CODE` before inviting any customer.** Code:
+`src/lib/staffcode.ts`.
+
 ## Testing the SmartSuite key (review site)
 
 The admin Sync health page has a **Test SmartSuite connection** button. It
@@ -206,10 +216,11 @@ The e2e suite expects the server started with
    shows up under Recent runs. Compare row counts with SmartSuite. From then
    on the schedule takes over. (`npm run sync -- --full [--account <id>]`
    does the same from a machine with the env vars.)
-6. **Pilot invites (two accounts, one VA, one Private):** sign in as admin,
+6. **Delete `STAFF_SIGNIN_CODE`** if it was set for the demo.
+7. **Pilot invites (two accounts, one VA, one Private):** sign in as admin,
    then Customer access → Give access (or open the account and press
    "Give access" next to the right Contact). `npm run invite` still works too.
-7. Spot-check ~12 orders' payment status against QuickBooks before telling
+8. Spot-check ~12 orders' payment status against QuickBooks before telling
    customers the portal shows balances.
 
 ## Review mode (`PORTAL_DEMO=1`)

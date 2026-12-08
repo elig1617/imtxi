@@ -100,6 +100,12 @@ export default async function AdminHome() {
           <p className="mt-3 text-xs text-ink-soft">
             Shows only whether each is present. Keys are entered in Netlify → Environment variables, never here.
           </p>
+          {h.config.staffCode && (
+            <p className="mt-3 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              <span className="font-semibold">Staff sign-in code is ON.</span> Delete STAFF_SIGNIN_CODE in Netlify before
+              inviting customers.
+            </p>
+          )}
           {h.config.reviewMode && (
             <p className="mt-3 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-900">Review mode is on: sample data, and the sync does not run.</p>
           )}

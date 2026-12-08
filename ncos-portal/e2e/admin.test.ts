@@ -202,3 +202,29 @@ test("review mode: 'Run sync now' is switched off and says why", async () => {
   assert.equal(await page.getByRole("button", { name: "Run sync now" }).count(), 0);
   await ctx.close();
 });
+
+test("temporary staff code: admin gets in; customers and wrong codes do not", async () => {
+  // Server is started with STAFF_SIGNIN_CODE=e2e-staff-code-123456 for this test.
+  await sql()`DELETE FROM access_log WHERE event = 'staff_code_failed'`;
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  const attempt = async (email: string, code: string) => {
+    await page.goto(`${BASE}/login`);
+    await page.getByRole("link", { name: "Staff sign-in with code" }).click();
+    await page.waitForURL(/\/login\/staff/);
+    await page.getByRole("heading", { name: "Staff sign-in" }).waitFor();
+    await page.getByLabel("Email").fill(email);
+    await page.getByLabel("Staff code").fill(code);
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await page.waitForLoadState("networkidle");
+  };
+  await attempt(DEMO.emailA, "e2e-staff-code-123456");
+  assert.ok(await page.getByText("Wrong email or code").isVisible());
+  await attempt(ADMIN, "e2e-staff-code-wrong");
+  assert.ok(await page.getByText("Wrong email or code").isVisible());
+  await attempt(ADMIN, "e2e-staff-code-123456");
+  assert.match(page.url(), /\/admin$/);
+  assert.ok(await page.getByText("Staff sign-in code is ON").isVisible());
+  await sql()`DELETE FROM access_log WHERE event = 'staff_code_failed'`;
+  await ctx.close();
+});

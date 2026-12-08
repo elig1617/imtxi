@@ -196,6 +196,7 @@ export async function syncHealth(_admin: AdminViewer) {
       syncSecret: Boolean(process.env.SYNC_TRIGGER_SECRET),
       appUrl: Boolean(process.env.APP_URL),
       reviewMode: process.env.PORTAL_DEMO === "1",
+      staffCode: Boolean(process.env.STAFF_SIGNIN_CODE),
     },
   };
 }
