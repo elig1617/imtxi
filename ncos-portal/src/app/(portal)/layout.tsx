@@ -3,14 +3,14 @@ import { redirect } from "next/navigation";
 import { signOutAction } from "@/app/actions.ts";
 import { Brand } from "@/components/Brand.tsx";
 import { fmtStamp } from "@/components/format.ts";
-import { getViewer } from "@/lib/auth.ts";
+import { getAdmin, getViewer } from "@/lib/auth.ts";
 import { lastSyncedAt } from "@/lib/data.ts";
 
 export default async function PortalLayout({ children }: { children: React.ReactNode }) {
   // Convenience redirect only. Every data function re-checks the viewer itself.
   const viewer = await getViewer();
-  if (!viewer) redirect("/login");
-  const synced = await lastSyncedAt();
+  if (!viewer) redirect((await getAdmin()) ? "/admin" : "/login");
+  const [synced, admin] = await Promise.all([lastSyncedAt(), getAdmin()]);
 
   return (
     <div className="min-h-screen">
@@ -20,6 +20,7 @@ export default async function PortalLayout({ children }: { children: React.React
             <Brand small />
           </Link>
           <div className="flex items-center gap-4 text-sm">
+            {admin && <Link href="/admin" className="font-medium text-brand">Admin</Link>}
             <span className="hidden text-right sm:block">
               <span className="block font-medium">{viewer.accounts.map((a) => a.name ?? "Account").join(", ")}</span>
               <span className="block text-xs text-ink-soft">{viewer.email}</span>

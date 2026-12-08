@@ -10,8 +10,8 @@ export async function requestLinkAction(formData: FormData): Promise<void> {
 }
 
 export async function signInAction(formData: FormData): Promise<void> {
-  const ok = await consumeMagicLink(formData.get("token"));
-  redirect(ok ? "/orders" : "/login?error=link");
+  const kind = await consumeMagicLink(formData.get("token"));
+  redirect(kind === "admin" ? "/admin" : kind === "customer" ? "/orders" : "/login?error=link");
 }
 
 export async function signOutAction(): Promise<void> {
@@ -21,6 +21,6 @@ export async function signOutAction(): Promise<void> {
 
 /** Review mode only. demoSignIn() refuses unless review mode is allowed. */
 export async function demoSignInAction(formData: FormData): Promise<void> {
-  const ok = await demoSignIn(formData.get("buyer"));
-  redirect(ok ? "/orders" : "/login");
+  const kind = await demoSignIn(formData.get("buyer"));
+  redirect(kind === "admin" ? "/admin" : kind === "customer" ? "/orders" : "/login");
 }

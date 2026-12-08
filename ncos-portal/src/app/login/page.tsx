@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { demoSignInAction, requestLinkAction } from "@/app/actions.ts";
 import { AuthCard } from "@/components/AuthCard.tsx";
-import { getViewer } from "@/lib/auth.ts";
+import { DEMO_ADMIN } from "@/lib/admins.ts";
+import { getAdmin, getViewer } from "@/lib/auth.ts";
 import { DEMO_BUYERS, demoAllowed } from "@/lib/demo.ts";
 
 export const metadata: Metadata = { title: "Sign in" };
 
 export default async function LoginPage(props: PageProps<"/login">) {
+  if (await getAdmin()) redirect("/admin");
   if (await getViewer()) redirect("/orders");
   const sp = await props.searchParams;
   const demo = await demoAllowed();
@@ -61,6 +63,15 @@ export default async function LoginPage(props: PageProps<"/login">) {
                 </button>
               </form>
             ))}
+            <form action={demoSignInAction}>
+              <input type="hidden" name="buyer" value="admin" />
+              <button
+                type="submit"
+                className="w-full rounded-md border border-ink bg-ink px-4 py-2 font-medium text-white hover:bg-ink/90"
+              >
+                Sign in as {DEMO_ADMIN.label}
+              </button>
+            </form>
           </div>
         </div>
       )}

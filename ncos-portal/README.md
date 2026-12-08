@@ -30,6 +30,9 @@ SmartSuite ──(sync, allow-listed fields only)──▶ Postgres mirror ─�
 | Magic-link auth + sessions | `src/lib/auth.ts` |
 | Every read query (all take a `Viewer`, none take an account id) | `src/lib/data.ts` |
 | Pages | `src/app/` |
+| Admin identity (`PORTAL_ADMIN_EMAILS`) | `src/lib/admins.ts` |
+| Admin-only queries (all take an `AdminViewer`) | `src/lib/admin.ts` |
+| Admin pages | `src/app/admin/` |
 
 ## Where this differs from the build plan, and why
 
@@ -92,6 +95,36 @@ forbidden fields are present *in memory* during a sync, for the moment it takes
 to project them. They are never stored, logged or passed on. If SmartSuite
 supports field selection on that endpoint, add it in `smartsuite.ts`.
 
+## Admin area (`/admin`)
+
+For Northcoast staff. Admins sign in on the normal login page with a normal
+emailed link and land on `/admin`. They do not need to be a SmartSuite Contact.
+
+| Page | What it does |
+|---|---|
+| **Sync health** | Last good sync, recent runs and errors, SmartSuite API calls this month against the budget, row counts, and whether each Netlify setting is present (never its value) |
+| **Accounts & orders** | Every account; open one to see its orders **exactly as its customers see them** (same screens), and who can sign in for it |
+| **Customer access** | Give or revoke access (replaces `npm run invite`). Revoking also signs the person out immediately. Warns when an address has no SmartSuite Contact yet |
+| **Audit log** | Sign-ins, list and order views, refused lookups, and every admin view and change, filterable by email and event |
+
+- **Who is an admin** is set only by the Netlify variable `PORTAL_ADMIN_EMAILS`
+  (comma separated; currently `elig@northcoastorthopedics.com`). No one can
+  make someone an admin from inside the portal, and removing an address ends
+  that admin's access on their next request.
+- Everyone else, signed in or not, gets a plain 404 at `/admin`; a signed-in
+  customer trying it is logged as `admin_denied`.
+- Every admin page and action re-checks admin status itself (a server action
+  is a public endpoint, whatever page it was rendered on).
+- There is still no place to enter API keys. See "Going live".
+- In review mode there is a **Sign in as NCOS admin (sample)** button
+  (`admin@example.com`), which stops working the moment real data is synced.
+
+![Admin: sync health](docs/screenshots/6-admin-sync-health.png)
+
+| Account, customer view | Customer access | Audit log |
+|---|---|---|
+| ![](docs/screenshots/7-admin-account.png) | ![](docs/screenshots/8-admin-access.png) | ![](docs/screenshots/9-admin-audit.png) |
+
 ## Run it locally
 
 Needs Node 22+ and a Postgres.
@@ -111,6 +144,9 @@ npm test          # unit + database tests (needs TEST_DATABASE_URL or the defaul
 npm run e2e       # isolation gate in a real browser, against a running build on :3100
 ```
 
+The e2e suite expects the server started with
+`PORTAL_DEMO=1 PORTAL_ADMIN_EMAILS=elig@northcoastorthopedics.com`.
+
 ## Going live: what Eli does
 
 1. **Rotate the SmartSuite API key first.** The current one is in plain text in
@@ -129,6 +165,7 @@ npm run e2e       # isolation gate in a real browser, against a running build on
    | `EMAIL_FROM` | e.g. `Northcoast Orthopedic Sales <portal@northcoastorthopedics.com>` |
    | `SYNC_TRIGGER_SECRET` | any long random string (secret) |
    | `APP_URL` | the portal's public URL |
+   | `PORTAL_ADMIN_EMAILS` | `elig@northcoastorthopedics.com` (not secret; comma separate more) |
    There is deliberately no admin page for keys: a page that stores the
    SmartSuite key would put access to every order behind one web login.
    The database is Netlify Database: provisioned automatically because
@@ -144,11 +181,9 @@ npm run e2e       # isolation gate in a real browser, against a running build on
    from what `smartsuite.ts` expects, this is where it shows. The run records
    an error, nothing half-written becomes visible.
 5. **Full sync:** `npm run sync -- --full`. After that, the schedule takes over.
-6. **Pilot invites (two accounts, one VA, one Private):**
-   ```bash
-   npm run invite -- add purchasing.agent@va.gov --by "Eli" --note "Fargo pilot"
-   npm run invite -- list
-   ```
+6. **Pilot invites (two accounts, one VA, one Private):** sign in as admin,
+   then Customer access → Give access (or open the account and press
+   "Give access" next to the right Contact). `npm run invite` still works too.
 7. Spot-check ~12 orders' payment status against QuickBooks before telling
    customers the portal shows balances.
 
@@ -158,7 +193,8 @@ The review copy at https://ncos-portal-review.netlify.app runs with
 `PORTAL_DEMO=1`:
 - the build loads fake sample data (`scripts/seed-demo.ts`, which refuses to
   run on a database with real accounts);
-- the login page offers one-click sign-in as a sample buyer, with no email needed;
+- the login page offers one-click sign-in as a sample buyer or the sample
+  admin, with no email needed;
 - a banner says "Review copy: sample data only";
 - the sync functions do nothing.
 
