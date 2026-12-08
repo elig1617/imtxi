@@ -1,7 +1,7 @@
 /**
  * SmartSuite connection test, for the admin "Test SmartSuite connection" button.
  *
- * Reads the FIRST page (up to 20 records) of each portal table, runs it
+ * Reads the 20 most recently changed records of each portal table, runs it
  * through the same projection the sync uses, and reports only counts and
  * field names. It never returns, logs or stores a record value, and writes
  * nothing except a sync_runs row (so the calls count toward the budget).
@@ -109,6 +109,7 @@ export async function testConnection(
     try {
       for await (const page of listRecords(testCfg, spec.tableId, {
         pageSize: TEST_PAGE_SIZE,
+        newestFirst: true,
         onCall: () => result.apiCalls++,
       })) {
         for (const raw of page) {

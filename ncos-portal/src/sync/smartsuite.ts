@@ -44,6 +44,8 @@ export interface ListOptions {
   /** Only records with last_updated on or after this instant (date granularity on SmartSuite's side). */
   updatedSince?: Date;
   pageSize?: number;
+  /** Newest first (the connection test). The sync reads oldest first, so its watermark only moves forward. */
+  newestFirst?: boolean;
   /** Called once per HTTP request, for the sync_runs call counter. */
   onCall?: () => void;
 }
@@ -61,7 +63,7 @@ export function configFromEnv(): SmartSuiteConfig {
 
 export function buildListBody(opts: ListOptions): Record<string, unknown> {
   const body: Record<string, unknown> = {
-    sort: [{ field: "last_updated", direction: "asc" }],
+    sort: [{ field: "last_updated", direction: opts.newestFirst ? "desc" : "asc" }],
   };
   if (opts.updatedSince) {
     body.filter = {

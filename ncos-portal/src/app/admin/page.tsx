@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { fmtStamp } from "@/components/format.ts";
 import { Card, requireAdmin, Stat, th, theadCls } from "@/components/admin.tsx";
 import { ConnectionTest } from "@/components/ConnectionTest.tsx";
+import { SyncNow } from "@/components/SyncNow.tsx";
 import { syncHealth } from "@/lib/admin.ts";
 
 export const metadata: Metadata = { title: "Sync health" };
@@ -105,9 +106,22 @@ export default async function AdminHome() {
         </Card>
       </div>
 
-      <Card title="SmartSuite connection test" className="mt-6">
-        <ConnectionTest />
-      </Card>
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <Card title="SmartSuite connection test">
+          <ConnectionTest />
+        </Card>
+        <Card title="Run sync now">
+          <SyncNow
+            disabledReason={
+              h.config.reviewMode
+                ? "Off in review mode: the portal holds sample data. It switches on when review mode is turned off."
+                : !h.config.syncSecret
+                  ? "SYNC_TRIGGER_SECRET is not set in Netlify."
+                  : undefined
+            }
+          />
+        </Card>
+      </div>
 
       <Card title="Recent runs" className="mt-6 overflow-x-auto p-0">
         <table className="min-w-full divide-y divide-line text-sm">

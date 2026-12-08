@@ -5,6 +5,7 @@ import { HISTORY_MONTHS } from "./data.ts";
 import { sql } from "./db.ts";
 import { normalizeEmail } from "./tokens.ts";
 import { testConnection, type ConnectionTestResult } from "../sync/check.ts";
+import { startBackgroundSync, type StartSyncResult } from "../sync/trigger.ts";
 
 /**
  * Admin-only reads and writes. Every function takes an AdminViewer, which
@@ -236,4 +237,11 @@ export async function auditLog(
 /** SmartSuite connection test (counts and field names only). Admins only. */
 export async function runConnectionTest(_admin: AdminViewer): Promise<ConnectionTestResult> {
   return testConnection();
+}
+
+export type { StartSyncResult } from "../sync/trigger.ts";
+
+/** "Run sync now". Admins only; the trigger logic is in src/sync/trigger.ts. */
+export async function startSync(_admin: AdminViewer, rawAccountId: unknown): Promise<StartSyncResult> {
+  return startBackgroundSync(rawAccountId);
 }

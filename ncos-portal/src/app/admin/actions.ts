@@ -1,7 +1,7 @@
 "use server";
 
 import { notFound, redirect } from "next/navigation";
-import { addInvite, revokeInvite, runConnectionTest } from "@/lib/admin.ts";
+import { addInvite, revokeInvite, runConnectionTest, startSync, type StartSyncResult } from "@/lib/admin.ts";
 import type { ConnectionTestResult } from "@/sync/check.ts";
 import { getAdmin, logEvent } from "@/lib/auth.ts";
 
@@ -43,5 +43,14 @@ export async function testConnectionAction(
   if (!admin) notFound();
   const r = await runConnectionTest(admin);
   await logEvent("admin_test_connection", admin.email, null, r.reason ?? (r.ok ? "ok" : "failed"));
+  return r;
+}
+
+export async function startSyncAction(_prev: StartSyncResult | null, form: FormData): Promise<StartSyncResult> {
+  const admin = await getAdmin();
+  if (!admin) notFound();
+  const accountId = form.get("scope") === "account" ? form.get("accountId") : "";
+  const r = await startSync(admin, accountId);
+  await logEvent("admin_start_sync", admin.email, null, `${accountId ? `account ${String(accountId).slice(0, 64)}` : "full"}: ${r.ok ? "started" : r.message}`);
   return r;
 }

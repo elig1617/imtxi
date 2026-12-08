@@ -19,7 +19,7 @@ export function ConnectionTest() {
   return (
     <div>
       <p className="text-sm text-ink-soft">
-        Reads the first 20 records of each table and checks the fields the portal uses. About 6 SmartSuite calls.
+        Reads the 20 most recently changed records of each table and checks the fields the portal uses. About 6 SmartSuite calls.
         Shows counts only, never record contents, and stores nothing.
       </p>
       <form action={action} className="mt-3">

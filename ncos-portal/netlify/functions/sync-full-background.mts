@@ -1,4 +1,7 @@
-/** Full reconcile (upsert everything, soft-delete what SmartSuite no longer has). */
+/**
+ * Full reconcile (upsert everything, soft-delete what SmartSuite no longer
+ * has). Started by the nightly schedule, or by an admin's "Run sync now".
+ */
 import { timingSafeEqual } from "node:crypto";
 import { runSync } from "../../src/sync/run.ts";
 
@@ -18,7 +21,21 @@ const fullReconcile = async (req: Request) => {
   if (req.method !== "POST" || !secretOk(req.headers.get("x-sync-secret"))) {
     return new Response("Not found", { status: 404 });
   }
-  const r = await runSync({ mode: "full", log: console.log });
+  // Optional { "accountId": "<SmartSuite account record id>" }: pull everything, keep one account.
+  let accountId: string | undefined;
+  try {
+    const body = (await req.json()) as { accountId?: unknown };
+    if (body && typeof body.accountId === "string" && body.accountId !== "") {
+      if (!/^[A-Za-z0-9]{6,64}$/.test(body.accountId)) {
+        console.error("Invalid accountId; full reconcile not started");
+        return;
+      }
+      accountId = body.accountId;
+    }
+  } catch {
+    // No body, or not JSON: a plain full reconcile (the nightly schedule sends none).
+  }
+  const r = await runSync({ mode: "full", accountId, log: console.log });
   console.log(JSON.stringify(r));
 };
 

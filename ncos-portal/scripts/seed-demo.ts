@@ -15,6 +15,9 @@ import type { ProjectedRecord } from "../src/sync/normalize.ts";
 import { upsert } from "../src/sync/run.ts";
 import { isMain } from "./_main.ts";
 
+export const DEMO_PRODUCT_SEEDS = ["p1", "p2", "p3", "p4"];
+export const DEMO_CONTACT_SEEDS = ["c-a", "c-b", "c-x"];
+
 export const DEMO = {
   accountA: id("acct-a"),
   accountB: id("acct-b"),
@@ -23,7 +26,8 @@ export const DEMO = {
   emailNotInvited: "not-invited@example.com",
 };
 
-function id(seed: string): string {
+/** Deterministic id for a seeded row; scripts/purge-demo.ts uses it to find them again. */
+export function id(seed: string): string {
   return createHash("sha1").update(`demo:${seed}`).digest("hex").slice(0, 24);
 }
 
@@ -57,6 +61,7 @@ export async function seedDemo(): Promise<void> {
     ["p3", "DEMO-ANKLE-S", "Ankle stabilizer, small"],
     ["p4", "DEMO-BACK-XL", "Lumbar support, XL"],
   ] as const;
+  // Keep in step with DEMO_PRODUCT_SEEDS / DEMO_CONTACT_SEEDS below (purge).
   await upsert(spec("products"), products.map(([k, name]) => rec(id(k), { name })));
 
   type O = {

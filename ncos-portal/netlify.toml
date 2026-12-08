@@ -1,7 +1,7 @@
 [build]
   # Our own migration runner (db/migrations), then sample data in review mode only.
   # seed-demo refuses to run on a database holding real accounts.
-  command = "npm run db:migrate && if [ \"$PORTAL_DEMO\" = \"1\" ]; then npm run db:seed-demo; fi && npm run build"
+  command = "npm run db:migrate && if [ \"$PORTAL_DEMO\" = \"1\" ]; then npm run db:seed-demo; else npm run db:purge-demo; fi && npm run build"
   publish = ".next"
 
 [functions]

@@ -19,6 +19,7 @@ const EVENT_LABEL: Record<string, string> = {
   admin_invite: "Admin gave access",
   admin_revoke: "Admin revoked access",
   admin_test_connection: "Admin tested SmartSuite connection",
+  admin_start_sync: "Admin started a sync",
 };
 
 export default async function AuditPage(props: PageProps<"/admin/audit">) {

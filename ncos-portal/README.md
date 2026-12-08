@@ -128,7 +128,7 @@ emailed link and land on `/admin`. They do not need to be a SmartSuite Contact.
 ## Testing the SmartSuite key (review site)
 
 The admin Sync health page has a **Test SmartSuite connection** button. It
-reads the first 20 records of each portal table (about 6 API calls), runs them
+reads the 20 most recently changed records of each portal table (about 6 API calls), runs them
 through the same field allow-list as the sync, and shows per table whether it
 answered, how many records were read, and which expected fields are missing or
 always empty. It never shows or stores record contents (only a `sync_runs`
@@ -196,14 +196,16 @@ The e2e suite expects the server started with
    **Remove `PORTAL_DEMO`** (see "Review mode" below).
 3. **Postmark:** create a server, verify the sending domain (SPF/DKIM), use the
    transactional stream. Click/open tracking stays off (the code sets this).
-4. **First sync, one account** (plan step 2), from a machine with the env vars:
-   ```bash
-   npm run sync -- --full --account <VA Fargo account record id>
-   ```
-   Compare row counts with SmartSuite. If the SmartSuite REST shapes differ
-   from what `smartsuite.ts` expects, this is where it shows. The run records
-   an error, nothing half-written becomes visible.
-5. **Full sync:** `npm run sync -- --full`. After that, the schedule takes over.
+4. **Turn review mode off:** delete `PORTAL_DEMO` and redeploy. The build
+   then runs `npm run db:purge-demo`, which removes exactly the sample rows
+   (`scripts/purge-demo.ts`) and nothing else. Do this only once Postmark works,
+   since the sample sign-in buttons go away with it.
+5. **First sync:** sign in as admin → Sync health → **Run sync now**. Pick
+   "One account only" with the VA Fargo account record id for a first check,
+   then "Everything". It runs in the background function (15 min limit) and
+   shows up under Recent runs. Compare row counts with SmartSuite. From then
+   on the schedule takes over. (`npm run sync -- --full [--account <id>]`
+   does the same from a machine with the env vars.)
 6. **Pilot invites (two accounts, one VA, one Private):** sign in as admin,
    then Customer access → Give access (or open the account and press
    "Give access" next to the right Contact). `npm run invite` still works too.
@@ -220,6 +222,9 @@ The review copy at https://ncos-portal-review.netlify.app runs with
   admin, with no email needed;
 - a banner says "Review copy: sample data only";
 - the sync functions do nothing.
+
+In review mode the admin's **Run sync now** is switched off. The connection
+test still works.
 
 The sample sign-in is allowed only while **every** account in the database is
 a sample one (`src/lib/demo.ts`). The first real sync switches it off even if

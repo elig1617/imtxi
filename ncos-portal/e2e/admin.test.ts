@@ -195,3 +195,10 @@ test("connection test button: with no key it says so, calls nothing, and is logg
   assert.ok(n >= 1);
   await ctx.close();
 });
+
+test("review mode: 'Run sync now' is switched off and says why", async () => {
+  const { ctx, page } = await signIn(ADMIN, /\/admin$/);
+  await page.getByText("Off in review mode").waitFor();
+  assert.equal(await page.getByRole("button", { name: "Run sync now" }).count(), 0);
+  await ctx.close();
+});
