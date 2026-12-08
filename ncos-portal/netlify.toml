@@ -9,3 +9,9 @@
 
 # Secrets (SMARTSUITE_API_KEY, POSTMARK_SERVER_TOKEN, SYNC_TRIGGER_SECRET) are set
 # in the Netlify UI, scoped to Production, never in this file.
+
+# Next.js runtime (OpenNext adapter): turns the app into Netlify functions.
+# Declared explicitly because API/upload deploys may not auto-install it, and
+# without it only static files deploy and every page is a 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
